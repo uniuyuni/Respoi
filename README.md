@@ -1,4 +1,11 @@
 # Respoi
 情報が、あなたに適応する。
 
-Android notification-first proof of concept. Open in Android Studio (JDK 17, SDK 35), sync Gradle and run app. Allow notifications and notification access. Send a test Gmail message, expand Respoi notification, tap 保存 or ポイ. Original Gmail notification and server message remain unchanged. The app stores only Gmail notification payloads locally; no network permission, OAuth, full mail retrieval, attachment handling or server search yet. Duplicate source notifications may occur. Hidden entries retain only ID/time/state for deduplication. No device/build validation has been performed. Next milestone: read-only Gmail API with explicit account selection and reliable message correlation; never infer message identity from a subject alone.
+暫定改名候補: Filleting Fish (Saba)
+
+Androidの大量通知を片手で素早く捌く独自通知センター。詳細仕様・実装順序・テスト基準は [docs/DESIGN.md](docs/DESIGN.md) を参照。
+
+## 現行試作
+Android Studio (JDK 17, SDK 35) で開き、Gradle同期・実機実行。通知アクセスを許可し、通知ルールで対象アプリを明示選択する。最初は記録のみで架空のテスト通知を確認すること。置換・圧縮・自動保存・静かに蓄積は元通知を取り消す試作処理を含むため、検証用通知に限定する。
+
+現行コードは通知取得、ルール、ローカル保存、ポイ履歴、再通知、集約の試作。詳細設計にある独自ジェスチャーUI・画面端入口・堅牢なDB状態管理・再起動復元などは未実装。ビルド・実機検証は未実施。AI、Gmail API、メール全文、外部通信は未実装。元アプリのサーバーデータを変更する機能はないが、元通知の消去にはOS/元アプリ側の副作用があり得る。
